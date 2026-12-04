@@ -187,7 +187,6 @@ st.caption(
     "Predictions are estimates, not guaranteed match outcomes."
 )
 
-%%writefile app.py
 
 import streamlit as st
 import pandas as pd
