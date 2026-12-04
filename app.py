@@ -32,13 +32,15 @@ import os
 @st.cache_resource
 def load_model():
 
-    model_path = os.path.join(
-        BASE_DIR, "badminton_model.pkl"
-    )
+    
+model_path = os.path.join(
+    BASE_DIR, "badminton_model .pkl"
+)
 
-    data_path = os.path.join(
-        BASE_DIR, "badminton_player_data.pkl"
-    )
+data_path = os.path.join(
+    BASE_DIR, "badminton_player_data .pkl"
+)
+
 
     if not os.path.exists(model_path):
         raise FileNotFoundError(
