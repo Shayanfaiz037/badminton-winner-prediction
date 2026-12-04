@@ -1,3 +1,17 @@
+import os
+import streamlit as st
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+st.write("Application directory:", BASE_DIR)
+st.write("Files available:", os.listdir(BASE_DIR))
+
+st.write(
+    "Model exists:",
+    os.path.exists(
+        os.path.join(BASE_DIR, "badminton_model.pkl")
+    )
+)
 
 import streamlit as st
 import pandas as pd
@@ -12,13 +26,37 @@ st.set_page_config(
 )
 
 # Load trained model and player data
+import joblib
+import os
+
 @st.cache_resource
 def load_model():
-    model = joblib.load("badminton_model.pkl")
-    data = joblib.load("badminton_player_data.pkl")
+
+    model_path = os.path.join(
+        BASE_DIR, "badminton_model.pkl"
+    )
+
+    data_path = os.path.join(
+        BASE_DIR, "badminton_player_data.pkl"
+    )
+
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(
+            f"Model missing. Available files: {os.listdir(BASE_DIR)}"
+        )
+
+    if not os.path.exists(data_path):
+        raise FileNotFoundError(
+            f"Player data missing. Available files: {os.listdir(BASE_DIR)}"
+        )
+
+    model = joblib.load(model_path)
+    data = joblib.load(data_path)
+
     return model, data
 
 model, data = load_model()
+
 
 elo = data["elo"]
 player_stats = data["player_stats"]
