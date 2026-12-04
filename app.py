@@ -29,8 +29,34 @@ st.set_page_config(
 import joblib
 import os
 
+
 @st.cache_resource
 def load_model():
+    model_path = os.path.join(
+        BASE_DIR, "badminton_model .pkl"
+    )
+
+    data_path = os.path.join(
+        BASE_DIR, "badminton_player_data .pkl"
+    )
+
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(
+            f"Model missing: {os.listdir(BASE_DIR)}"
+        )
+
+    if not os.path.exists(data_path):
+        raise FileNotFoundError(
+            f"Player data missing: {os.listdir(BASE_DIR)}"
+        )
+
+    model = joblib.load(model_path)
+    data = joblib.load(data_path)
+
+    return model, data
+
+model, data = load_model()
+
 
     
 model_path = os.path.join(
